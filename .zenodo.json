@@ -1,0 +1,29 @@
+{
+  "title": "The 1919 eclipse measures re-reduced: the Principe orientations and the held scale of the Sobral astrograph",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "1919 eclipse",
+    "light deflection",
+    "general relativity",
+    "Eddington",
+    "history of astronomy",
+    "data reanalysis"
+  ]
+}
