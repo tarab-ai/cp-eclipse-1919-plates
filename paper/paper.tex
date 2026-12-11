@@ -4,6 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -66,6 +69,52 @@ The means are $1.648''$ with the printed orientations and $1.744''$ with the lea
 Several variants were tried in the working note on which this paper is based.  They include other fractions of $E_x$, leaving out each star, a free scale in $x$, the $y$-measures alone, and the method of averages.  None of them reproduces all four printed orientations.  The residuals printed in the report correspond to the full Einstein displacement and the printed orientation.  They keep a slope on $y$ of $+1.5$, $+3.2$, $+1.0$ and $-0.4$ units, so they are not least-squares residuals of these $x$-differences.  The report says that the constants were recalculated.  Orientations from an earlier stage would explain the difference, but that is a conjecture.
 
 \emph{Relation to earlier work.}  Earman and Glymour \cite{EG} suggested that Eddington's value differed from what a straightforward least-squares determination would give.  Gilmore and Tausch-Pebody \cite{GTP} reply: ``We have carried out the least-squares determination (see appendix A) and confirm Eddington's calculation as valid.''  Their least-squares value for Principe is $1.61''$.  We reproduce $1.61''$ only with the printed orientations.  A joint least-squares fit of $x$ and $y$ with a common rotation, the full $E_x$ and the scale fixed gives $1.756''$ before the correction.  Their appendix does not state how the orientation was treated.  Our reading is that their figure re-runs the $y$ step with the printed $\theta$, but this is an inference.  The kind of doubt raised here is Earman and Glymour's.  The specific finding, that the printed $\theta$ are not least-squares values of the printed columns and that the difference is worth $+0.09''$, we did not find in the sources read.  None of this moves Principe away from $1.75''$: least squares moves the figure toward it.
+
+Figure~\ref{fig:ecl} shows the residuals from the printed orientation for the two comparisons of plate X.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\begin{scope}[xshift=0.0cm]
+\draw (0,0) rectangle (5.2,3.2); \draw[densely dashed] (0,1.6) -- (5.2,1.6);
+\draw (0.000,0) -- ++(0,0.08) node[below=2pt]{$0$};
+\draw (1.733,0) -- ++(0,0.08) node[below=2pt]{$10$};
+\draw (3.467,0) -- ++(0,0.08) node[below=2pt]{$20$};
+\draw (5.200,0) -- ++(0,0.08) node[below=2pt]{$30$};
+\draw (0,0.000) -- ++(0.08,0) node[left=3pt]{$-300$};
+\draw (0,0.800) -- ++(0.08,0) node[left=3pt]{$-150$};
+\draw (0,1.600) -- ++(0.08,0) node[left=3pt]{$0$};
+\draw (0,2.400) -- ++(0.08,0) node[left=3pt]{$150$};
+\draw (0,3.200) -- ++(0.08,0) node[left=3pt]{$300$};
+\draw[thick] (0,1.390) -- (5.2,1.801);
+\fill (2.149,1.641) circle (1.6pt);
+\fill (0.508,1.473) circle (1.6pt);
+\fill (3.245,1.059) circle (1.6pt);
+\fill (3.051,1.862) circle (1.6pt);
+\fill (4.332,1.965) circle (1.6pt);
+\node[anchor=south west] at (0,3.2) {X-G1: printed $\theta=163$, l.s. $165.6$};
+\node at (2.6,-0.6) {$y$ (units of 5 mm)};
+\node[rotate=90] at (-1.0,1.6) {$\Delta_2x-c-\theta_{\rm printed}\,y$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\draw (0,0) rectangle (5.2,3.2); \draw[densely dashed] (0,1.6) -- (5.2,1.6);
+\draw (0.000,0) -- ++(0,0.08) node[below=2pt]{$0$};
+\draw (1.733,0) -- ++(0,0.08) node[below=2pt]{$10$};
+\draw (3.467,0) -- ++(0,0.08) node[below=2pt]{$20$};
+\draw (5.200,0) -- ++(0,0.08) node[below=2pt]{$30$};
+\draw[thick] (0,1.251) -- (5.2,1.934);
+\fill (2.149,2.815) circle (1.6pt);
+\fill (0.508,0.659) circle (1.6pt);
+\fill (3.245,0.884) circle (1.6pt);
+\fill (3.051,2.106) circle (1.6pt);
+\fill (4.332,1.536) circle (1.6pt);
+\node[anchor=south west] at (0,3.2) {X-H1: printed $\theta=10$, l.s. $14.3$};
+\node at (2.6,-0.6) {$y$ (units of 5 mm)};
+\end{scope}
+\end{tikzpicture}}
+\caption{Principe, comparisons X-G1 and X-H1: residuals of $\Delta_2x=\Delta_1x-\frac34E_x$ (units of $10^{-5}$) from the line with the printed orientation (dashed), against $y$.  The solid line is the least-squares line; its slope is the difference between the least-squares and the printed orientation ($+2.6$ and $+4.3$).}\label{fig:ecl}
+\end{figure}
 
 \section{Sobral 4-inch}
 
