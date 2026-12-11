@@ -1,0 +1,7 @@
+4-inch six constants, table as printed: limb 2.019 arcsec (se 0.125)
+4-inch six constants, table as the sums imply: limb 1.984 arcsec (se 0.136)
+astrographic plates 16
+astrographic scale free: mean alpha 0.0250 rev = 0.974 arcsec at the limb (se 0.142), rms 0.0240 rev, dof 31, mean scale term 0.0741
+astrographic scale held at 0.020: mean alpha 0.0597 rev = 2.324 arcsec (se 0.201), rms 0.0608 rev, dof 47
+ratio held/free 2.385 ; F for the added scale constants 16.9
+stars [5, 4, 3, 6, 10] report contrast 3+4-5-(6+10)/2: coefficient of scale / of alpha = 0.240

@@ -1,6 +1,6 @@
 # The 1919 eclipse measures re-reduced: the Principe orientations and the held scale of the Sobral astrograph
 
-One-paragraph statement of the problem and the main results.
+We re-reduce the measures printed in the 1920 report of Dyson, Eddington and Davidson. For Principe, the printed plate orientations (163, 10, 91, -30) are not the least-squares values of the printed columns (165.6, 14.3, 93.3, -28.8). The least-squares orientations give 1.70″ after the report's -0.04″ correction, against the published 1.61″. That is about 0.2 of the report's standard error, and it moves the result toward 1.75″. For the Sobral astrograph, least squares with the scale held at its calculated value gives 2.32″, not the report's 1.52″, and the measures reject the held scale (F = 16.9). The 4-inch six-constant result, 1.98-2.02″, reproduces Gilmore & Tausch-Pebody (2020). We did not find the Principe orientations or the held-scale value in the sources we read.
 
 - `paper/`: the paper (`paper.tex`, `paper.pdf`) and its `README.md` (sources, additions, checks, prior-work search).
 - `code/`: programs and their outputs. Compile C into `code/bin/` (ignored by git).

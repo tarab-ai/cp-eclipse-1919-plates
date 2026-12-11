@@ -15,7 +15,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{The 1919 eclipse measures re-reduced: the Principe orientations and the held scale of the Sobral astrograph}
+\title[The 1919 eclipse measures re-reduced]{The 1919 eclipse measures re-reduced: the Principe orientations and the held scale of the Sobral astrograph}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -23,20 +23,84 @@
 % END release-stamp
 
 \begin{document}
-
 \begin{abstract}
+We re-reduce the micrometer measures printed in the 1920 report of Dyson, Eddington and Davidson on the 1919 eclipse.
+
+\emph{Principe.}  The report finds each plate orientation ``by least squares'' from the $x$-differences after removing three quarters of the Einstein term.  A least-squares fit of the printed columns gives orientations of $165.6$, $14.3$, $93.3$ and $-28.8$ (units of $10^{-5}$), where the report prints $163$, $10$, $91$ and $-30$.  Carried through the report's own next step, the least-squares orientations give limb values of $2.06''$, $1.64''$, $1.59''$ and $1.69''$, mean $1.744''$, instead of the printed $1.94''$, $1.44''$, $1.54''$ and $1.67''$, mean $1.65''$.  After the report's $-0.04''$ correction, the like-for-like final figure is $1.70''$ against the published $1.61''$.  The difference is about $0.2$ of the report's own standard error.  The $y$ step is reproduced exactly when the printed orientations are used.  The cause of the difference in orientation is unknown.
+
+\emph{Sobral 4-inch.}  With six constants per plate we obtain $2.02''\pm0.13''$ from the table as printed and $1.98''\pm0.14''$ with two entries as the report's own normal-equation sums imply.  This reproduces Gilmore and Tausch-Pebody's $1.99''$.
+
+\emph{Sobral astrographic.}  With the scale free on each plate, least squares gives $0.97''$, close to the report's $0.93''$ and Gilmore and Tausch-Pebody's $0.95''$.  With the scale held at its calculated value, least squares on the same measures gives $2.32''\pm0.20''$, not the report's $1.52''$.  The report's figure is one contrast of stars chosen for a small scale coefficient.  The measures reject the held scale ($F=16.9$ for 16 added constants).
+
+Gilmore and Tausch-Pebody re-reduced the same measures in 2020.  The Principe orientations and the held-scale astrographic value are, as far as we read, not in their paper or in the report.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Sources and data}
+
+The report \cite{DED} prints the measures behind its results.  For Sobral it gives the 4-inch lens (Table~II: seven stars on seven eclipse and seven comparison plates) and the astrographic declination measures of five stars on sixteen plates.  For Principe it gives two eclipse plates, each compared with two Oxford plates, five stars per comparison.  The measures were transcribed by hand from the page images of the public copy (Zenodo record 1432106) and are in \texttt{code/sobral.py} and \texttt{code/principe.py}.  The transcription of the Principe differences reproduces the printed first-stage differences to $0.9$ units.  For plates X-G1 and X-H1, the least-squares orientation was also computed directly from the report's printed $\Delta_2x$ column as read from the text layer, with the same result ($165.57$ and $14.27$).
+
+\section{Principe: the orientations}
+
+The report describes the procedure as follows.  ``From the equations $\Delta_2x=c+\theta y$ we determine by least squares the orientation $\theta$, which is found to be $+163$.''  Here $\Delta_2x$ is the first-stage difference $\Delta_1x$ less three quarters of the Einstein term $E_x$.  The orientation term $\theta x$ is then removed from $\Delta_1y$, and the deflection $K$ at $50'$ is found by least squares from $\Delta_1y+\theta x=f+K\alpha_y$.  The four comparisons give $1.94''$, $1.44''$, $1.55''$ and $1.67''$, mean $1.65''$.  A correction of $-0.04''$ for having removed only three quarters of $E_x$ and the scale uncertainty lead to the published $1.61''\pm0.30''$ (probable error).
+
+\begin{table}[h]
+\begin{tabular}{lrrrr}
+\toprule
+ & X-G1 & X-H1 & W-D1 & W-I2\\
+\midrule
+$\theta$ printed & 163 & 10 & 91 & $-30$\\
+$\theta$ least squares, $\tfrac34E_x$ removed & 165.6 & 14.3 & 93.3 & $-28.8$\\
+$\theta$ least squares, full $E_x$ removed & 164.5 & 13.2 & 92.0 & $-30.1$\\
+\midrule
+limb value, printed $\theta$ ($''$) & 1.943 & 1.442 & 1.541 & 1.666\\
+limb value, least-squares $\theta$ ($''$) & 2.060 & 1.635 & 1.591 & 1.692\\
+\bottomrule
+\end{tabular}
+\caption{Principe.  The $y$ step is the report's, applied to the printed $\Delta_1y$.  With the printed $\theta$ it reproduces the printed limb values ($1.94$, $1.44$, $1.55$, $1.67$; the third differs by $0.01$).}
+\end{table}
+
+The means are $1.648''$ with the printed orientations and $1.744''$ with the least-squares ones.  After $-0.04''$, these become $1.608''$ (the published $1.61''$) and $1.704''$.  The report's standard error, from its probable error of $0.30''$, is $0.44''$, so the difference is about $0.2$ standard errors.
+
+Several variants were tried in the working note on which this paper is based.  They include other fractions of $E_x$, leaving out each star, a free scale in $x$, the $y$-measures alone, and the method of averages.  None of them reproduces all four printed orientations.  The residuals printed in the report correspond to the full Einstein displacement and the printed orientation.  They keep a slope on $y$ of $+1.5$, $+3.2$, $+1.0$ and $-0.4$ units, so they are not least-squares residuals of these $x$-differences.  The report says that the constants were recalculated.  Orientations from an earlier stage would explain the difference, but that is a conjecture.
+
+\emph{Relation to earlier work.}  Earman and Glymour \cite{EG} suggested that Eddington's value differed from what a straightforward least-squares determination would give.  Gilmore and Tausch-Pebody \cite{GTP} reply: ``We have carried out the least-squares determination (see appendix A) and confirm Eddington's calculation as valid.''  Their least-squares value for Principe is $1.61''$.  We reproduce $1.61''$ only with the printed orientations.  A joint least-squares fit of $x$ and $y$ with a common rotation, the full $E_x$ and the scale fixed gives $1.756''$ before the correction.  Their appendix does not state how the orientation was treated.  Our reading is that their figure re-runs the $y$ step with the printed $\theta$, but this is an inference.  The kind of doubt raised here is Earman and Glymour's.  The specific finding, that the printed $\theta$ are not least-squares values of the printed columns and that the difference is worth $+0.09''$, we did not find in the sources read.  None of this moves Principe away from $1.75''$: least squares moves the figure toward it.
+
+\section{Sobral 4-inch}
+
+Each plate is fitted with six constants: zero point, scale and orientation, separately in each coordinate.  The $x$ and $y$ measures are fitted together with the deflection $\alpha$ common to both.  The deflection is the mean over eclipse plates minus the mean over comparison plates, and the standard error comes from the scatter of the seven and the seven plates.  The result is $2.019''$ (s.e.\ $0.125''$) from the table as printed.
+
+The normal-equation sums printed in the report are reproduced only if two star-2 entries differ from the printed table: $-0.798$ for $-0.789$ on plate~I and $-0.345$ for $-0.396$ on plate 14\,2a.  With those entries the result is $1.984''$ (s.e.\ $0.136''$).  The report gives $1.98''$.  Gilmore and Tausch-Pebody \cite{GTP} give $1.99''$ with an uncertainty of $0.13''$ on the mean.  This part is a reproduction.  They describe the small differences between the report and their fits as ``consistent with rounding errors''; the two entries above differ by $0.009$ and $0.051$ revolutions.
+
+\section{Sobral astrographic: the held scale}
+
+The report gives $0.93''$ with the scale free and $1.52''$ with the scale held at the value $0.020$ from refraction and aberration.  It sets this instrument aside because of its images.  The $1.52''$ comes from the contrast of stars $3+4-5-\tfrac12(6+10)$, chosen to have ``a small coefficient for $e$''.  In this contrast the scale enters with coefficient $0.240$ relative to $\alpha$.  The plate mean of $\alpha+0.240e$ is $+0.0435$, and the report substitutes $e=0.020$.
+
+We fitted the five stars' declination differences on each plate by least squares, with $d$ from the report's Table~IX.
+\begin{itemize}
+\item Scale free: $0.974''$ (s.e.\ $0.142''$ from the scatter of 16 plates, an underestimate because plates share comparison plates).  The mean scale term is $0.0741$, against $0.020$ calculated.
+\item Scale held at $0.020$: $2.324''$ (s.e.\ $0.201''$).
+\end{itemize}
+The residuals rise from $0.0240$ to $0.0608$ revolutions rms, and $F=16.9$ for the 16 added scale constants.  Least squares on the printed measures with the scale held therefore gives $2.3''$, not $1.52''$, and the same measures reject the held scale.
+
+This bears on one argument in the later literature.  Kennefick \cite{Kennefick} notes that Harvey's 1979 remeasurement gave $1.55''\pm0.34''$ for the astrographic plates.  From the closeness of $1.55''$ to $1.52''$ he infers that the assumption ``that the scale did not change much between eclipse and comparison plates was the correct one''.  Harvey's value may be right, but $1.52''$ is not what a held scale gives on the 1919 measures, so the closeness is not evidence on the scale.  The result rests on five stars in one coordinate.
+
+\section{Reproduction}
+
+\texttt{code/principe\_orientation.py} and \texttt{code/sobral\_fit.py} print every figure above from the transcriptions, and their outputs are in the matching \texttt{.out} files.  The transcription and a first analysis were made in a working note.  Two separate reviews recomputed the figures with their own design matrices and agree to the digits printed.
+
 
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
 operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
 are due to Claude.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{DED} F.~W.~Dyson, A.~S.~Eddington, C.~Davidson, \emph{A determination of the deflection of light by the Sun's gravitational field, from observations made at the total eclipse of May 29, 1919}, Phil.\ Trans.\ R.\ Soc.\ Lond.\ A 220 (1920) 291--333, doi:10.1098/rsta.1920.0009.
+\bibitem{EG} J.~Earman, C.~Glymour, \emph{Relativity and eclipses: the British eclipse expeditions of 1919 and their predecessors}, Hist.\ Stud.\ Phys.\ Sci.\ 11 (1980) 49--85.  Cited from \cite{GTP}; not read.
+\bibitem{GTP} G.~Gilmore, G.~Tausch-Pebody, \emph{The 1919 eclipse results which verified general relativity and their later detractors: a story re-told}, Notes Rec.\ R.\ Soc., doi:10.1098/rsnr.2020.0040; arXiv:2010.13744.
+\bibitem{Kennefick} D.~Kennefick, \emph{Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition}, arXiv:0709.0685.
 \end{thebibliography}
 
 \end{document}
